@@ -1,0 +1,152 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100vw;
+  height: 70px;
+  margin-left: calc((100% - 100vw) / 2);
+  background: #0e0e0e;
+  color: #f5f5f7;
+  box-sizing: border-box;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1500px, calc(100% - 48px));
+  height: 100%;
+  margin: 0 auto;
+}
+
+.site-header__brands {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+}
+
+.site-header__topzone {
+  display: block;
+  width: 130px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.site-header__divider {
+  width: 1px;
+  height: 40px;
+  background: #383838;
+}
+
+.site-header__apr {
+  display: block;
+  width: 40px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3.4vw, 64px);
+  margin: 0 24px;
+  white-space: nowrap;
+}
+
+.site-header__nav a {
+  color: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.site-header__nav a:hover {
+  color: #b8b8b8;
+}
+
+.site-header__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.site-header__actions button {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #292a2d;
+  color: #f5f5f7;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.site-header__actions button:hover {
+  background: #3a3b3e;
+}
+
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+  outline: 2px solid #f5f5f7;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1200px) {
+  .site-header__nav {
+    gap: clamp(20px, 2.8vw, 36px);
+  }
+}
+
+@media (max-width: 1000px) {
+  .site-header__nav {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header__inner {
+    width: calc(100% - 32px);
+  }
+
+  .site-header__brands {
+    gap: 8px;
+  }
+
+  .site-header__topzone {
+    width: 112px;
+    height: 36px;
+  }
+
+  .site-header__divider {
+    height: 34px;
+  }
+
+  .site-header__apr {
+    width: 34px;
+    height: 38px;
+  }
+
+  .site-header__actions {
+    gap: 10px;
+  }
+
+  .site-header__actions button {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 1126px) {
+  .site-header {
+    width: 100%;
+    margin-left: 0;
+  }
+}
