@@ -307,20 +307,7 @@
 .footer__partner--erablue { background: #f5c52e; color: #174887; font-size: 18px; }
 .footer__partner--thodienmayxanh { background: #17336e; color: #ffde00; font-style: italic; }
 
-.footer__chat {
-  position: fixed;
-  z-index: 60;
-  right: 28px;
-  bottom: 28px;
-  display: grid;
-  width: 76px;
-  height: 76px;
-  place-items: center;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: #111;
-  color: #fff;
-}
+
 
 .footer__chat svg {
   width: 36px;

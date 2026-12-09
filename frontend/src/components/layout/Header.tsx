@@ -3,12 +3,13 @@ import { Link, useLocation } from 'react-router-dom';
 import { FiSearch, FiShoppingBag } from 'react-icons/fi';
 import LogoTopZone from '../../assets/image/logo/logo_topzone.png';
 import LogoAPR from '../../assets/image/logo/APR_logo.png';
+import { useCart } from '../../context/CartContext'; // Import context
 import './Header.css';
 
 const Header: React.FC = () => {
   const location = useLocation();
+  const { cartCount } = useCart(); // Lấy tổng số lượng từ Context
 
-  // Định nghĩa menu với đường dẫn tương ứng
   const menuItems = [
     { name: 'iPhone', path: '/iphone' },
     { name: 'Mac', path: '/mac' },
@@ -45,9 +46,16 @@ const Header: React.FC = () => {
           <button type="button" aria-label="Tìm kiếm">
             <FiSearch size={22} />
           </button>
-          <button type="button" aria-label="Giỏ hàng">
+
+          {/* Chuyển button thành Link và thêm badge */}
+          <Link to="/cart" className="site-header__cart-link" aria-label="Giỏ hàng">
             <FiShoppingBag size={21} />
-          </button>
+            {cartCount > 0 && (
+              <span className="site-header__cart-badge">
+                {cartCount > 99 ? '99+' : cartCount}
+              </span>
+            )}
+          </Link>
         </div>
       </div>
     </header>

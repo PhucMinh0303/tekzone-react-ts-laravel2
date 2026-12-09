@@ -133,10 +133,7 @@ const Footer: React.FC = () => (
       </div>
     </div>
 
-    <div className="footer__chat" aria-hidden="true">
-      <FiMessageCircle />
-      <span>•••</span>
-    </div>
+    
   </footer>
 );
 

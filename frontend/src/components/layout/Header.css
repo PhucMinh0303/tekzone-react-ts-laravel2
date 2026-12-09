@@ -1,3 +1,49 @@
+/* Đảm bảo thẻ actions có display flex để căn giữa */
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* Khoảng cách giữa icon search và cart */
+}
+
+/* Style cho link giỏ hàng */
+.site-header__cart-link {
+  position: relative; /* Để badge absolute theo thẻ này */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit; /* Giữ màu icon như cũ */
+  text-decoration: none;
+  padding: 8px; /* Tăng vùng click */
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.site-header__cart-link:hover {
+  background-color: #4242b3;
+}
+
+/* Style cho Badge (số lượng) */
+.site-header__cart-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #ff3b30; /* Màu đỏ nổi bật */
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid #ffffff; /* Viền trắng để tách khỏi icon */
+  transform: translate(25%, -25%); /* Đẩy badge lên góc trên phải */
+  box-sizing: border-box;
+}
+
 .site-header {
   position: sticky;
   top: 0;
