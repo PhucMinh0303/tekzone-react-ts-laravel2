@@ -1,58 +1,49 @@
 import React from 'react';
 import { FiChevronDown, FiFilter } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import AppleLogo from '../../assets/image/logo/apple_while_images.png';
-import AccessoryBanner from '../../assets/image/banners/hero.png';
-import AccessoryProductImage from '../../assets/image/product-type/Phukien_Desk_25.png';
+import AccessoryBanner from '../../assets/image/banners/hero_accessory.png';
+import { getCategoryProducts } from '../../data/productDetailData';
 import '../Page.css';
 
-type MacProduct = {
-  id: number;
-  name: string;
-  series: string;
-  price: number;
-  storageOptions: string[];
-  image: string;
-};
-
-const products: MacProduct[] = [
-  {
-    id: 1,
-    name: 'iPhone 18 Pro Max',
-    series: 'iPhone 18 Series',
-    price: 41990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: AccessoryProductImage,
-  },
-  {
-    id: 2,
-    name: 'iPhone 18 Pro',
-    series: 'iPhone 18 Series',
-    price: 38990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: AccessoryProductImage,
-  },
-  {
-    id: 3,
-    name: 'iPhone Duo',
-    series: 'iPhone Duo',
-    price: 64990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: AccessoryProductImage,
-  },
-];
+const products = getCategoryProducts('phu-kien');
 
 const categories = [
-  'iPhone 18 Series',
-  'iPhone Duo',
-  'iPhone 17 Series',
-  'iPhone Air Series',
-  'iPhone 16 Series',
-  'iPhone 15 Series',
+  'Phụ kiện iPhone',
+  'Phụ kiện Mac',
+  'Phụ kiện iPad',
+  'Phụ kiện Apple Watch',
+  'Sạc dự phòng',
+  'Bàn phím',
+  'Adapter sạc',
+  'Cáp sạc',
+  'Hub, cáp chuyển đổi',
+  'Ốp lưng, ví da iPhone',
+  'Ốp lưng iPad',
+  'Chuột máy tính',
+  'Bút tablet',
+  'Gimbal',
+  'Airtag',
+  'Apple TV',
+  'Miếng dán',
+  'Flycam',
+  'Túi đựng AirPods',
+  'Balo, túi chống sốc',
+  'Dây/Ốp Apple Watch',
+  'Micro thu âm Podcast/Livestream',
+  'Micro thu âm điện thoại',
+  'Phụ kiện công nghệ',
+  'Phụ kiện bảo vệ',
+  'Miếng phủ bàn phím',
+  'Phụ kiện ốp lưng',
+  'Túi đựng phụ kiện',
 ];
+const productTypes = ['Tất cả'];
 
 const formatPrice = (price: number) => new Intl.NumberFormat('vi-VN').format(price);
 
 const AccessoryPage: React.FC = () => {
+  const [selectedProductType, setSelectedProductType] = React.useState('Tất cả');
   const [selectedCategory, setSelectedCategory] = React.useState<string | null>(null);
   const [selectedStorage, setSelectedStorage] = React.useState<string | null>(null);
   const [selectedStorages, setSelectedStorages] = React.useState<Record<number, string>>({});
@@ -78,7 +69,24 @@ const AccessoryPage: React.FC = () => {
         </a>
 
         <div className="tekzone-page__toolbar">
-          <div className="tekzone-page__filters">
+          <div className="tekzone-page__type-tabs" aria-label="Thể loại phụ kiện">
+            {productTypes.map((productType) => (
+              <button
+                className={`tekzone-page__type-tab${selectedProductType === productType ? ' is-active' : ''}`}
+                key={productType}
+                type="button"
+                aria-pressed={selectedProductType === productType}
+                onClick={() => {
+                  setSelectedProductType(productType);
+                  setSelectedCategory(null);
+                }}
+              >
+                {productType}
+              </button>
+            ))}
+          </div>
+
+          <div className="tekzone-page__filters tekzone-page__filters--wrap">
             <button
               className={`tekzone-page__filter-button${isFilterOpen ? ' is-active' : ''}`}
               type="button"
@@ -143,6 +151,9 @@ const AccessoryPage: React.FC = () => {
         <section className="tekzone-page__products" id="accessory-products" aria-label="Danh sách Phụ kiện">
           {visibleProducts.length > 0 ? visibleProducts.map((product) => (
             <article className="tekzone-product" key={product.id}>
+              <Link className="tekzone-product__link"
+                to={`/phu-kien/${product.id}?storage=${encodeURIComponent(selectedStorages[product.id] || product.storageOptions[0])}`}
+                aria-label={`Xem chi tiết ${product.name}`} />
               <span className="tekzone-product__badge">Mới</span>
               <div className="tekzone-product__image">
                 <img src={product.image} alt={product.name} />

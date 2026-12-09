@@ -1,53 +1,20 @@
 import React from 'react';
 import { FiChevronDown, FiFilter } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import AppleLogo from '../../assets/image/logo/apple_while_images.png';
-import WatchBanner from '../../assets/image/banners/hero.png';
-import WatchProductImage from '../../assets/image/product-type/Watch_Desk_26.png';
+import WatchBanner from '../../assets/image/banners/hero_watch.png';
+import { getCategoryProducts } from '../../data/productDetailData';
 import '../Page.css';
 
-type WatchProduct = {
-  id: number;
-  name: string;
-  series: string;
-  price: number;
-  storageOptions: string[];
-  image: string;
-};
-
-const products: WatchProduct[] = [
-  {
-    id: 1,
-    name: 'iPhone 18 Pro Max',
-    series: 'iPhone 18 Series',
-    price: 41990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: WatchProductImage,
-  },
-  {
-    id: 2,
-    name: 'iPhone 18 Pro',
-    series: 'iPhone 18 Series',
-    price: 38990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: WatchProductImage,
-  },
-  {
-    id: 3,
-    name: 'iPhone Duo',
-    series: 'iPhone Duo',
-    price: 64990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: WatchProductImage,
-  },
-];
+const products = getCategoryProducts('watch');
 
 const categories = [
-  'iPhone 18 Series',
-  'iPhone Duo',
-  'iPhone 17 Series',
-  'iPhone Air Series',
-  'iPhone 16 Series',
-  'iPhone 15 Series',
+  'Apple Watch Series 12',
+  'Apple Watch Ultra 4',
+  'Apple Watch Series 11',
+  'Apple Watch Ultra 3',
+  'Apple Watch SE 3',
+  'Apple Watch Series 10',
 ];
 
 const formatPrice = (price: number) => new Intl.NumberFormat('vi-VN').format(price);
@@ -143,6 +110,9 @@ const WatchPage: React.FC = () => {
         <section className="tekzone-page__products" id="watch-products" aria-label="Danh sách Watch">
           {visibleProducts.length > 0 ? visibleProducts.map((product) => (
             <article className="tekzone-product" key={product.id}>
+              <Link className="tekzone-product__link"
+                to={`/watch/${product.id}?storage=${encodeURIComponent(selectedStorages[product.id] || product.storageOptions[0])}`}
+                aria-label={`Xem chi tiết ${product.name}`} />
               <span className="tekzone-product__badge">Mới</span>
               <div className="tekzone-product__image">
                 <img src={product.image} alt={product.name} />

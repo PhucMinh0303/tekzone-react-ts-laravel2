@@ -1,45 +1,10 @@
 import React from 'react';
 import { FiChevronDown, FiFilter } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import AppleLogo from '../../assets/image/logo/apple_while_images.png';
 import IPhoneBanner from '../../assets/image/banners/hero.png';
-import IPhoneProductImage from '../../assets/image/product-type/IP_Desk_26.png';
+import { products } from '../../data/productDetailData';
 import '../Page.css';
-
-type IPhoneProduct = {
-  id: number;
-  name: string;
-  series: string;
-  price: number;
-  storageOptions: string[];
-  image: string;
-};
-
-const products: IPhoneProduct[] = [
-  {
-    id: 1,
-    name: 'iPhone 18 Pro Max',
-    series: 'iPhone 18 Series',
-    price: 41990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: IPhoneProductImage,
-  },
-  {
-    id: 2,
-    name: 'iPhone 18 Pro',
-    series: 'iPhone 18 Series',
-    price: 38990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: IPhoneProductImage,
-  },
-  {
-    id: 3,
-    name: 'iPhone Duo',
-    series: 'iPhone Duo',
-    price: 64990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: IPhoneProductImage,
-  },
-];
 
 const categories = [
   'iPhone 18 Series',
@@ -143,6 +108,11 @@ const IPhonePage: React.FC = () => {
         <section className="tekzone-page__products" id="iphone-products" aria-label="Danh sách iPhone">
           {visibleProducts.length > 0 ? visibleProducts.map((product) => (
             <article className="tekzone-product" key={product.id}>
+              <Link
+                className="tekzone-product__link"
+                to={`/iphone/${product.id}?storage=${encodeURIComponent(selectedStorages[product.id] || product.storageOptions[0])}`}
+                aria-label={`Xem chi tiết ${product.name}`}
+              />
               <span className="tekzone-product__badge">Mới</span>
               <div className="tekzone-product__image">
                 <img src={product.image} alt={product.name} />

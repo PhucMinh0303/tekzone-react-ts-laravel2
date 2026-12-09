@@ -1,58 +1,27 @@
 import React from 'react';
 import { FiChevronDown, FiFilter } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import AppleLogo from '../../assets/image/logo/apple_while_images.png';
-import AirPodBanner from '../../assets/image/banners/hero.png';
-import AirPodProductImage from '../../assets/image/product-type/Speaker_Desk_25.png';
+import AirPodBanner from '../../assets/image/banners/hero_airpod.png';
+import { getCategoryProducts } from '../../data/productDetailData';
 import '../Page.css';
 
-type MacProduct = {
-  id: number;
-  name: string;
-  series: string;
-  price: number;
-  storageOptions: string[];
-  image: string;
-};
-
-const products: MacProduct[] = [
-  {
-    id: 1,
-    name: 'iPhone 18 Pro Max',
-    series: 'iPhone 18 Series',
-    price: 41990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: AirPodProductImage,
-  },
-  {
-    id: 2,
-    name: 'iPhone 18 Pro',
-    series: 'iPhone 18 Series',
-    price: 38990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: AirPodProductImage,
-  },
-  {
-    id: 3,
-    name: 'iPhone Duo',
-    series: 'iPhone Duo',
-    price: 64990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: AirPodProductImage,
-  },
-];
+const products = getCategoryProducts('tai-nghe-loa');
 
 const categories = [
-  'iPhone 18 Series',
-  'iPhone Duo',
-  'iPhone 17 Series',
-  'iPhone Air Series',
-  'iPhone 16 Series',
-  'iPhone 15 Series',
+  'AirPods',
+  'EarPods',
+  'Beats',
+  'Harman Kardon',
+  'Loa JBL',
+  'Loa Sony',
 ];
+const productTypes = ['Tất cả', 'Tai nghe', 'Loa'];
 
 const formatPrice = (price: number) => new Intl.NumberFormat('vi-VN').format(price);
 
 const AirPodPage: React.FC = () => {
+  const [selectedProductType, setSelectedProductType] = React.useState('Tất cả');
   const [selectedCategory, setSelectedCategory] = React.useState<string | null>(null);
   const [selectedStorage, setSelectedStorage] = React.useState<string | null>(null);
   const [selectedStorages, setSelectedStorages] = React.useState<Record<number, string>>({});
@@ -78,7 +47,24 @@ const AirPodPage: React.FC = () => {
         </a>
 
         <div className="tekzone-page__toolbar">
-          <div className="tekzone-page__filters">
+          <div className="tekzone-page__type-tabs" aria-label="Thể loại tai nghe và loa">
+            {productTypes.map((productType) => (
+              <button
+                className={`tekzone-page__type-tab${selectedProductType === productType ? ' is-active' : ''}`}
+                key={productType}
+                type="button"
+                aria-pressed={selectedProductType === productType}
+                onClick={() => {
+                  setSelectedProductType(productType);
+                  setSelectedCategory(null);
+                }}
+              >
+                {productType}
+              </button>
+            ))}
+          </div>
+
+          <div className="tekzone-page__filters tekzone-page__filters--wrap">
             <button
               className={`tekzone-page__filter-button${isFilterOpen ? ' is-active' : ''}`}
               type="button"
@@ -143,6 +129,9 @@ const AirPodPage: React.FC = () => {
         <section className="tekzone-page__products" id="mac-products" aria-label="Danh sách Mac">
           {visibleProducts.length > 0 ? visibleProducts.map((product) => (
             <article className="tekzone-product" key={product.id}>
+              <Link className="tekzone-product__link"
+                to={`/tai-nghe-loa/${product.id}?storage=${encodeURIComponent(selectedStorages[product.id] || product.storageOptions[0])}`}
+                aria-label={`Xem chi tiết ${product.name}`} />
               <span className="tekzone-product__badge">Mới</span>
               <div className="tekzone-product__image">
                 <img src={product.image} alt={product.name} />

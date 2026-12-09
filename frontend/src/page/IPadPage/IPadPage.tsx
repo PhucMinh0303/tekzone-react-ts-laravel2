@@ -1,53 +1,23 @@
 import React from 'react';
 import { FiChevronDown, FiFilter } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import AppleLogo from '../../assets/image/logo/apple_while_images.png';
-import IPadBanner from '../../assets/image/banners/hero.png';
-import IPadProductImage from '../../assets/image/product-type/Ipad_Desk_25.png';
+import IPadBanner from '../../assets/image/banners/hero_ipad.png';
+import { getCategoryProducts } from '../../data/productDetailData';
 import '../Page.css';
 
-type MacProduct = {
-  id: number;
-  name: string;
-  series: string;
-  price: number;
-  storageOptions: string[];
-  image: string;
-};
-
-const products: MacProduct[] = [
-  {
-    id: 1,
-    name: 'iPhone 18 Pro Max',
-    series: 'iPhone 18 Series',
-    price: 41990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: IPadProductImage,
-  },
-  {
-    id: 2,
-    name: 'iPhone 18 Pro',
-    series: 'iPhone 18 Series',
-    price: 38990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: IPadProductImage,
-  },
-  {
-    id: 3,
-    name: 'iPhone Duo',
-    series: 'iPad Duo',
-    price: 64990000,
-    storageOptions: ['256GB', '512GB', '1TB', '2TB'],
-    image: IPadProductImage,
-  },
-];
+const products = getCategoryProducts('ipad');
 
 const categories = [
-  'iPhone 18 Series',
-  'iPhone Duo',
-  'iPhone 17 Series',
-  'iPhone Air Series',
-  'iPhone 16 Series',
-  'iPhone 15 Series',
+  'iPad mini (A20 Pro)',
+  'iPad Air M4',
+  'iPad Pro',
+  'iPad Air',
+  'iPad Pro M5',
+  'iPad Air M3',
+  'iPad A16',
+  'iPad Pro M4',
+  'iPad mini',
 ];
 
 const formatPrice = (price: number) => new Intl.NumberFormat('vi-VN').format(price);
@@ -143,6 +113,9 @@ const IPadPage: React.FC = () => {
         <section className="tekzone-page__products" id="ipad-products" aria-label="Danh sách Mac">
           {visibleProducts.length > 0 ? visibleProducts.map((product) => (
             <article className="tekzone-product" key={product.id}>
+              <Link className="tekzone-product__link"
+                to={`/ipad/${product.id}?storage=${encodeURIComponent(selectedStorages[product.id] || product.storageOptions[0])}`}
+                aria-label={`Xem chi tiết ${product.name}`} />
               <span className="tekzone-product__badge">Mới</span>
               <div className="tekzone-product__image">
                 <img src={product.image} alt={product.name} />
