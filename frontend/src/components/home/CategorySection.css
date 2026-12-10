@@ -1,7 +1,7 @@
 .category-section {
   width: 100vw;
   margin-left: calc((100% - 100vw) / 2);
-  padding: 63px 0 69px;
+  padding: 63px 0 /*69px*/;
   background: #3a3a3a;
   box-sizing: border-box;
 }
@@ -10,7 +10,7 @@
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 25px;
-  width: min(1480px, calc(100% - 64px));
+  width: min(1480px, calc(100% - 280px));
   margin: 0 auto;
 }
 
@@ -25,6 +25,7 @@
   border-radius: 16px;
   background: #303030;
   box-sizing: border-box;
+  text-decoration: none;
 }
 
 .category-section__image {

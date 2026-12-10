@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import IPhoneImg from '../../assets/image/product-type/IP_Desk_26.png';
 import MacImg from '../../assets/image/product-type/Mac_Desk_25.png';
 import IPadImg from '../../assets/image/product-type/Ipad_Desk_25.png';
@@ -8,12 +9,12 @@ import AccessoryImg from '../../assets/image/product-type/Phukien_Desk_25.png';
 import './CategorySection.css';
 
 const categories = [
-  { id: 1, name: 'iPhone', image: IPhoneImg },
-  { id: 2, name: 'Mac', image: MacImg },
-  { id: 3, name: 'iPad', image: IPadImg },
-  { id: 4, name: 'Watch', image: WatchImg },
-  { id: 5, name: 'Tai nghe, loa', image: SpeakerImg },
-  { id: 6, name: 'Phụ kiện', image: AccessoryImg },
+  { id: 1, name: 'iPhone', image: IPhoneImg, path: '/iphone' },
+  { id: 2, name: 'Mac', image: MacImg, path: '/mac' },
+  { id: 3, name: 'iPad', image: IPadImg, path: '/ipad' },
+  { id: 4, name: 'Watch', image: WatchImg, path: '/watch' },
+  { id: 5, name: 'Tai nghe, loa', image: SpeakerImg, path: '/tai-nghe-loa' },
+  { id: 6, name: 'Phụ kiện', image: AccessoryImg, path: '/phu-kien' },
 ];
 
 const CategorySection: React.FC = () => {
@@ -21,10 +22,10 @@ const CategorySection: React.FC = () => {
     <section className="category-section" aria-label="Danh mục sản phẩm">
       <div className="category-section__grid">
         {categories.map((cat) => (
-          <article key={cat.id} className="category-section__card">
+          <Link key={cat.id} to={cat.path} className="category-section__card">
             <img className="category-section__image" src={cat.image} alt={cat.name} />
             <h3 className="category-section__name">{cat.name}</h3>
-          </article>
+          </Link>
         ))}
       </div>
     </section>
