@@ -29,13 +29,13 @@ export default function CartItem({
         onChange={onSelect}
         aria-label={`Chọn ${item.name}`}
       />
-      <img className="cart-item__image" src={item.image} alt={item.name} />
+      {item.image && <img className="cart-item__image" src={item.image} alt={item.name} />}
       <div className="cart-item__details">
         <h3>{item.name}</h3>
-        <button type="button" className="cart-item__variant">
-          {item.storage}/{item.color}
+        {(item.storage || item.color) && <button type="button" className="cart-item__variant">
+          {[item.storage, item.color].filter(Boolean).join(' / ')}
           <FiChevronRight aria-hidden="true" />
-        </button>
+        </button>}
         <strong className="cart-item__price">{formatPrice(item.price)}</strong>
         <CartQuantity
           quantity={item.quantity}
