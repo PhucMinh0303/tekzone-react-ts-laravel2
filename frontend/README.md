@@ -1,5 +1,29 @@
 # React + TypeScript + Vite
 
+## Kết nối danh mục sản phẩm
+
+Frontend đọc sản phẩm đang bán từ `/api/catalog/products` và chi tiết từ
+`/api/catalog/products/{ma_hang_hoa}`. Tạo sản phẩm trong trang quản trị và chọn
+trạng thái **Đang bán** để sản phẩm xuất hiện trên website. Bản nháp và sản phẩm
+ẩn không xuất hiện trong danh mục công khai.
+
+Khi chạy Vite, `/api` được proxy tới `http://127.0.0.1:8000` mặc định. Đặt
+`VITE_BACKEND_ORIGIN` khi backend chạy tại địa chỉ khác; ví dụ với XAMPP, đặt
+`VITE_API_BASE_URL=http://localhost/tekzone-react-ts-laravel2/backend/public/api`
+và khởi động lại Vite. Cấu hình CORS của Laravel cần cho phép origin frontend
+khi dùng URL khác origin. Trong production, đặt `VITE_API_BASE_URL` trước khi build
+hoặc cấu hình reverse proxy `/api`. Ảnh tải lên cần được phục vụ qua
+`backend/public/storage` trỏ tới `backend/storage/app/public`, và URL ứng dụng
+backend phải truy cập được từ trình duyệt.
+
+Giỏ hàng được lưu trên trình duyệt. Khi đặt hàng, frontend gửi tới
+`POST /api/orders`; backend kiểm tra sản phẩm, giá, phiên bản và tồn kho,
+lưu đơn hàng ở trạng thái chờ xử lý và trừ tồn kho. Cần chạy migration mới
+trên backend trước khi sử dụng API này. Mã `TOPZONE` giảm tối đa 100.000đ.
+Email người mua không bắt buộc và được lưu cùng đơn hàng; hiện chưa gửi email
+xác nhận. Chưa tích hợp cổng thanh toán trực tuyến; đặt hàng không đồng nghĩa
+đã thanh toán.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

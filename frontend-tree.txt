@@ -1,0 +1,140 @@
+frontend\
+|-- public\
+|   |-- favicon.svg
+|   \-- icons.svg
+|-- src\
+|   |-- assets\
+|   |   |-- image\
+|   |   |   |-- banners\
+|   |   |   |   |-- hero.png
+|   |   |   |   |-- hero_accessory.png
+|   |   |   |   |-- hero_airpod.png
+|   |   |   |   |-- hero_ipad.png
+|   |   |   |   |-- hero_mac.png
+|   |   |   |   \-- hero_watch.png
+|   |   |   |-- logo\
+|   |   |   |   |-- apple_while_images.png
+|   |   |   |   |-- APR_logo.png
+|   |   |   |   |-- flashsale.png
+|   |   |   |   \-- logo_topzone.png
+|   |   |   |-- product\
+|   |   |   |   |-- iphone-18-256gb-xanh-200x200.png
+|   |   |   |   |-- iphone-18-pro-max-thumb-200x200.png
+|   |   |   |   |-- iphone-18-promax-den-thumb-650x650.png
+|   |   |   |   \-- thumb-650x650.png
+|   |   |   |-- product-type\
+|   |   |   |   |-- Ipad_Desk_25.png
+|   |   |   |   |-- IP_Desk_26.png
+|   |   |   |   |-- Mac_Desk_25.png
+|   |   |   |   |-- Phukien_Desk_25.png
+|   |   |   |   |-- Speaker_Desk_25.png
+|   |   |   |   \-- Watch_Desk_26.png
+|   |   |   \-- TekZone\
+|   |   |       |-- code-cach-nhap-code-survive-homelander-thumb639165276956424368.png
+|   |   |       |-- code-fc-mobile-thumb639117776092956774.png
+|   |   |       \-- thumbnail639226436759817073.png
+|   |   |-- hero.png
+|   |   |-- react.svg
+|   |   \-- vite.svg
+|   |-- components\
+|   |   |-- cart\
+|   |   |   |-- CartCoupon.tsx
+|   |   |   |-- CartDelivery.tsx
+|   |   |   |-- CartItem.tsx
+|   |   |   |-- CartList.tsx
+|   |   |   |-- CartPromotion.tsx
+|   |   |   |-- CartQuantity.tsx
+|   |   |   \-- CartSummary.tsx
+|   |   |-- chatbot\
+|   |   |   |-- Chatbot.css
+|   |   |   |-- Chatbot.tsx
+|   |   |   |-- ChatbotHeader.tsx
+|   |   |   |-- ChatbotInput.tsx
+|   |   |   |-- ChatbotMessage.tsx
+|   |   |   |-- ChatbotProductCard.tsx
+|   |   |   |-- ChatbotWidget.tsx
+|   |   |   \-- ChatbotWindow.tsx
+|   |   |-- home\
+|   |   |   |-- CategorySection.css
+|   |   |   |-- CategorySection.tsx
+|   |   |   |-- HeroBanner.css
+|   |   |   \-- HeroBanner.tsx
+|   |   |-- layout\
+|   |   |   |-- Footer.css
+|   |   |   |-- Footer.tsx
+|   |   |   |-- Header.css
+|   |   |   \-- Header.tsx
+|   |   |-- news\
+|   |   |   |-- NewsCard.css
+|   |   |   |-- NewsCard.tsx
+|   |   |   |-- TekZoneSection.css
+|   |   |   \-- TekZoneSection.tsx
+|   |   |-- product\
+|   |   |   |-- ProductCard.css
+|   |   |   |-- ProductCard.tsx
+|   |   |   |-- ProductSection.css
+|   |   |   \-- ProductSection.tsx
+|   |   \-- product-detail\
+|   |       |-- ProductGallery.tsx
+|   |       |-- ProductInfo.tsx
+|   |       |-- ProductPayment.tsx
+|   |       |-- ProductPromotion.tsx
+|   |       |-- ProductPurchase.tsx
+|   |       |-- ProductTabs.css
+|   |       |-- ProductTabs.tsx
+|   |       \-- ProductVariants.tsx
+|   |-- context\
+|   |   |-- CartContext.tsx
+|   |   \-- ChatbotContext.tsx
+|   |-- data\
+|   |   \-- productDetailData.ts
+|   |-- page\
+|   |   |-- Accessory\
+|   |   |   \-- Accessory.tsx
+|   |   |-- AirPodPage\
+|   |   |   \-- AirPodPage.tsx
+|   |   |-- CartPage\
+|   |   |   |-- CartPage.css
+|   |   |   \-- CartPage.tsx
+|   |   |-- CheckoutPage\
+|   |   |   |-- CheckoutPage.css
+|   |   |   \-- CheckoutPage.tsx
+|   |   |-- IPadPage\
+|   |   |   \-- IPadPage.tsx
+|   |   |-- IPhonePage\
+|   |   |   \-- IPhonePage.tsx
+|   |   |-- MacPage\
+|   |   |   \-- MacPage.tsx
+|   |   |-- OrderSuccessPage\
+|   |   |   |-- OrderSuccessPage.css
+|   |   |   \-- OrderSuccessPage.tsx
+|   |   |-- ProductDetailPage\
+|   |   |   |-- ProductDetailPage.css
+|   |   |   \-- ProductDetailPage.tsx
+|   |   |-- WatchPage\
+|   |   |   \-- WatchPage.tsx
+|   |   |-- HomePage.tsx
+|   |   \-- Page.css
+|   |-- services\
+|   |   |-- cartService.ts
+|   |   |-- chatbotService.ts
+|   |   |-- orderService.ts
+|   |   \-- productService.ts
+|   |-- type\
+|   |   \-- chatbot.ts
+|   |-- App.css
+|   |-- App.tsx
+|   |-- index.css
+|   \-- main.tsx
+|-- .gitignore
+|-- eslint.config.js
+|-- index.html
+|-- package.json
+|-- package-lock.json
+|-- README.md
+|-- tsconfig.app.json
+|-- tsconfig.json
+|-- tsconfig.node.json
+\-- vite.config.ts
+
+Ghi chu: Khong liet ke node_modules/ va dist/ vi day la thu muc cai dat/build tu dong.

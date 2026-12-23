@@ -1,0 +1,125 @@
+.product-tabs {
+  max-width: 1000px;
+  margin: 40px auto 0;
+  padding: 14px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #17243b;
+}
+
+.product-tabs__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.product-tabs__list button {
+  min-height: 40px;
+  padding: 6px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  background: #fff;
+  color: #17243b;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.product-tabs__list button.is-active {
+  border-color: #b6d7ff;
+  background: #eff7ff;
+  color: #2681ff;
+}
+
+.product-tabs button:focus-visible,
+.product-tabs summary:focus-visible,
+.product-tabs [role="tabpanel"]:focus-visible {
+  outline: 2px solid #2681ff;
+  outline-offset: 2px;
+}
+
+.product-tabs__specifications {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.product-tabs__group {
+  border-radius: 6px;
+  background: #f0f1f4;
+}
+
+.product-tabs__group summary {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.product-tabs__group summary::-webkit-details-marker {
+  display: none;
+}
+
+.product-tabs__group[open] summary svg,
+.product-tabs__more svg.is-open {
+  transform: rotate(180deg);
+}
+
+.product-tabs__group-content {
+  padding: 0 10px 12px;
+  color: #4a5260;
+  font-size: 13px;
+}
+
+.product-tabs__group-content p + p {
+  margin-top: 4px;
+}
+
+.product-tabs__information {
+  margin-top: 28px;
+}
+
+.product-tabs__information p + p,
+.product-tabs__information div p {
+  margin-top: 12px;
+}
+
+.product-tabs__intro {
+  color: #111;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.product-tabs__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  margin-top: 20px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: #2681ff;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .product-tabs {
+    padding: 10px;
+  }
+
+  .product-tabs__list {
+    gap: 6px;
+  }
+
+  .product-tabs__list button {
+    font-size: 12px;
+  }
+}

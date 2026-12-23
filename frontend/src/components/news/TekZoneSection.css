@@ -1,0 +1,121 @@
+.tekzone-section {
+  width: 100vw;
+  margin-left: calc((100% - 100vw) / 2);
+  padding: 20px 24px 28px;
+  overflow: hidden;
+  background: #3a3a3a;
+  box-sizing: border-box;
+}
+
+.tekzone-section__content {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+}
+
+.tekzone-section__heading {
+  margin: 0 0 38px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.tekzone-section__carousel {
+  position: relative;
+}
+
+.tekzone-section__rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.tekzone-section__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.tekzone-section__arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #303030;
+  color: #a8a8a8;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.tekzone-section__arrow:hover {
+  background: #262626;
+  color: #fff;
+}
+
+.tekzone-section__arrow--previous {
+  left: -46px;
+}
+
+.tekzone-section__arrow--next {
+  right: -46px;
+}
+
+.tekzone-section__arrow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1126px) {
+  .tekzone-section {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .tekzone-section {
+    padding: 20px 48px 24px;
+  }
+
+  .tekzone-section__heading {
+    margin-bottom: 24px;
+  }
+
+  .tekzone-section__arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .tekzone-section__arrow--previous {
+    left: -40px;
+  }
+
+  .tekzone-section__arrow--next {
+    right: -40px;
+  }
+}
+
+@media (max-width: 420px) {
+  .tekzone-section {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+
+  .tekzone-section__arrow--previous {
+    left: -34px;
+  }
+
+  .tekzone-section__arrow--next {
+    right: -34px;
+  }
+}

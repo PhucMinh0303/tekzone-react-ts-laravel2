@@ -1,0 +1,120 @@
+backend\
+|-- app\
+|   |-- Http\
+|   |   \-- Controllers\
+|   |       |-- Api\
+|   |       |   |-- OrderController.php
+|   |       |   \-- ProductController.php
+|   |       \-- Controller.php
+|   |-- Models\
+|   |   |-- Product.php
+|   |   \-- User.php
+|   \-- Providers\
+|       \-- AppServiceProvider.php
+|-- bootstrap\
+|   |-- cache\
+|   |   \-- .gitignore
+|   |-- app.php
+|   \-- providers.php
+|-- config\
+|   |-- app.php
+|   |-- auth.php
+|   |-- cache.php
+|   |-- cors.php
+|   |-- database.php
+|   |-- filesystems.php
+|   |-- logging.php
+|   |-- mail.php
+|   |-- queue.php
+|   |-- services.php
+|   \-- session.php
+|-- database\
+|   |-- factories\
+|   |   \-- UserFactory.php
+|   |-- migrations\
+|   |   |-- 0001_01_01_000000_create_users_table.php
+|   |   |-- 0001_01_01_000001_create_cache_table.php
+|   |   |-- 0001_01_01_000002_create_jobs_table.php
+|   |   |-- 2026_11_26_070113_create_products_table.php
+|   |   |-- 2026_12_14_000000_add_catalog_fields_to_products_table.php
+|   |   |-- 2026_12_16_000000_add_product_fields_to_san_pham_table.php
+|   |   |-- 2026_12_22_000000_create_store_orders_table.php
+|   |   \-- 2026_12_22_000001_add_customer_email_to_store_orders_table.php
+|   |-- seeders\
+|   |   \-- DatabaseSeeder.php
+|   \-- .gitignore
+|-- public\
+|   |-- .htaccess
+|   |-- favicon.ico
+|   |-- index.php
+|   \-- robots.txt
+|-- resources\
+|   |-- css\
+|   |   |-- admin.css
+|   |   \-- app.css
+|   |-- js\
+|   |   |-- app.js
+|   |   \-- bootstrap.js
+|   \-- views\
+|       |-- create\
+|       |   \-- create_product.blade.php
+|       |-- detail\
+|       |   \-- cart_detail.blade.php
+|       |-- layouts\
+|       |   \-- admin.blade.php
+|       |-- partials\
+|       |   \-- sidebar.blade.php
+|       |-- cart.blade.php
+|       |-- dashboard.blade.php
+|       |-- product.blade.php
+|       \-- welcome.blade.php
+|-- routes\
+|   |-- api.php
+|   |-- console.php
+|   \-- web.php
+|-- sql\
+|   \-- product.sql
+|-- storage\
+|   |-- app\
+|   |   |-- private\
+|   |   |   \-- .gitignore
+|   |   |-- public\
+|   |   |   \-- .gitignore
+|   |   \-- .gitignore
+|   |-- framework\
+|   |   |-- cache\
+|   |   |   \-- data\
+|   |   |       \-- .gitignore
+|   |   |-- sessions\
+|   |   |   \-- .gitignore
+|   |   |-- testing\
+|   |   |   \-- .gitignore
+|   |   |-- views\
+|   |   |   \-- .gitignore
+|   |   \-- .gitignore
+|   \-- logs\
+|       \-- .gitignore
+|-- tests\
+|   |-- Feature\
+|   |   |-- AdminProductCreationTest.php
+|   |   |-- CatalogProductTest.php
+|   |   |-- ExampleTest.php
+|   |   |-- OrderApiTest.php
+|   |   \-- ProductApiTest.php
+|   |-- Unit\
+|   |   \-- ExampleTest.php
+|   \-- TestCase.php
+|-- .editorconfig
+|-- .env
+|-- .env.example
+|-- .gitattributes
+|-- .gitignore
+|-- artisan
+|-- composer.json
+|-- composer.lock
+|-- package.json
+|-- phpunit.xml
+|-- README.md
+\-- vite.config.js
+
+Ghi chu: Khong liet ke vendor/, node_modules/ va cac tep build/runtime duoc tao tu dong.
