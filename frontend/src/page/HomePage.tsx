@@ -5,32 +5,23 @@ import ProductSection from '../components/product/ProductSection';
 import type { Product } from '../components/product/ProductCard';
 import type { NewsItem } from '../components/news/NewsCard';
 import TekZoneSection from '../components/news/TekZoneSection'; // Import component TekZoneSection
+import { categoryPath, useProducts } from '../services/productService';
+import AppleLogo from '../assets/image/logo/apple_while_images.png';
 
 
 // Mock Data cho các sản phẩm (Dựa trên hình ảnh)
 // Bạn sẽ cần thay thế đường dẫn ảnh thật từ thư mục assets của bạn
-const mockWatchProducts: Product[] = [
-  { id: 'w1', name: 'Apple Watch Series 12 GPS 42mm viền nhôm dây silcone', image: 'https://via.placeholder.com/150', currentPrice: 9450000, oldPrice: 10990000, discountPercent: 14, isNew: true },
-  { id: 'w2', name: 'Apple Watch Series 12 GPS 42mm viền nhôm dây silcone', image: 'https://via.placeholder.com/150', currentPrice: 10590000, oldPrice: 12490000, discountPercent: 15, isNew: true },
-  { id: 'w3', name: 'Apple Watch SE 3 GPS + Cellular 44mm viền nhôm dây thể thao', image: 'https://via.placeholder.com/150', currentPrice: 8500000, oldPrice: 9990000, discountPercent: 15, isNew: true },
-  { id: 'w4', name: 'Apple Watch Series 12 GPS + Cellular 42mm viền nhôm dây silcone', image: 'https://via.placeholder.com/150', currentPrice: 12490000, oldPrice: 14490000, discountPercent: 14, isNew: true },
-];
-
-const mockAudioProducts: Product[] = [
-  { id: 'a1', name: 'AirPods 5', image: 'https://via.placeholder.com/150', currentPrice: 3410000, oldPrice: 3790000, discountPercent: 10, isNew: true },
-  { id: 'a2', name: 'AirPods 5 sạc không dây', image: 'https://via.placeholder.com/150', currentPrice: 3690000, oldPrice: 4090000, discountPercent: 10, isNew: true },
-  { id: 'a3', name: 'Tai nghe Bluetooth Apple AirPods Pro 3 sạc MagSafe', image: 'https://via.placeholder.com/150', currentPrice: 5710000, oldPrice: 6390000, discountPercent: 11, isNew: true },
-  { id: 'a4', name: 'EarPods jack cắm USB-C', image: 'https://via.placeholder.com/150', currentPrice: 495000, oldPrice: 550000, discountPercent: 10 },
-];
-
-const mockIphoneProducts: Product[] = [
-  { id: 'i1', name: 'iPhone 18 Pro Max 256GB', image: 'https://via.placeholder.com/150', currentPrice: 40990000, oldPrice: 42990000, discountPercent: 5, isNew: true },
-  { id: 'i2', name: 'iPhone 18 Pro 256GB', image: 'https://via.placeholder.com/150', currentPrice: 37990000, oldPrice: 39990000, discountPercent: 5, isNew: true },
-  { id: 'i3', name: 'iPhone 18 Pro Max 512GB', image: 'https://via.placeholder.com/150', currentPrice: 47490000, oldPrice: 48990000, discountPercent: 3, isNew: true },
-  { id: 'i4', name: 'iPhone 18 Pro 512GB', image: 'https://via.placeholder.com/150', currentPrice: 44490000, oldPrice: 45990000, discountPercent: 3, isNew: true },
-];
-
 const HomePage: React.FC = () => {
+  const { products, loading, error } = useProducts();
+  const cards = (category: 'iphone' | 'watch' | 'headphone' | 'mac' | 'ipad' | 'accessories'): Product[] => products
+    .filter((product) => product.category === category)
+    .map((product) => ({
+      id: product.id,
+      name: product.name,
+      image: product.image,
+      currentPrice: product.price,
+      href: `/${categoryPath[product.category]}/${encodeURIComponent(product.id)}`,
+    }));
   return (
     // Background tổng thể màu tối giống hình ảnh
     <div className="min-h-screen bg-[#1a1a1a]">
@@ -45,25 +36,44 @@ const HomePage: React.FC = () => {
 
         {/* Danh sách sản phẩm */}
         <div className="py-4">
+            {loading && <p>Đang tải sản phẩm...</p>}
+            {error && <p role="alert">{error}</p>}
+            {/* iPhone Section (Dựa trên ảnh thứ 2) */}
+            <ProductSection
+                title="iPhone"
+                icon={<img src={AppleLogo} alt="Apple Logo" width={24} height={24} />}
+                products={cards('iphone')}
+            />
+            <ProductSection
+                title="Mac"
+                icon={<img src={AppleLogo} alt="Apple Logo" width={24} height={24} />}
+                products={cards('mac')}
+            />
+            <ProductSection
+                title="iPad"
+                icon={<img src={AppleLogo} alt="Apple Logo" width={24} height={24} />}
+                products={cards('ipad')}
+            />
             {/* Watch Section */}
             <ProductSection
                 title="Watch"
-                icon={<span></span>}
-                products={mockWatchProducts}
+                icon={<img src={AppleLogo} alt="Apple Logo" width={24} height={24} />}
+                products={cards('watch')}
             />
 
             {/* Tai nghe, Loa Section */}
             <ProductSection
                 title="Tai nghe, Loa"
-                products={mockAudioProducts}
+                icon={<img src={AppleLogo} alt="Apple Logo" width={24} height={24} />}
+                products={cards('headphone')}
+            />
+            <ProductSection
+                title="Phụ kiện"
+                icon={<img src={AppleLogo} alt="Apple Logo" width={24} height={24} />}
+                products={cards('accessories')}
             />
 
-            {/* iPhone Section (Dựa trên ảnh thứ 2) */}
-            <ProductSection
-                title="iPhone"
-                icon={<span></span>}
-                products={mockIphoneProducts}
-            />
+
 
             {/* Mac Section ... */}
             {/* iPad Section ... */}

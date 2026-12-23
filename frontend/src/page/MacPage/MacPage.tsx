@@ -3,10 +3,8 @@ import { FiChevronDown, FiFilter } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import AppleLogo from '../../assets/image/logo/apple_while_images.png';
 import MacBanner from '../../assets/image/banners/hero_mac.png';
-import { getCategoryProducts } from '../../data/productDetailData';
+import { useProducts } from '../../services/productService';
 import '../Page.css';
-
-const products = getCategoryProducts('mac');
 
 const categories = [
   'Macbook Pro PROLED XDR',
@@ -25,10 +23,11 @@ const productTypes = ['Tất cả', 'MacBook', 'iMac, Mac mini', 'Màn hình'];
 const formatPrice = (price: number) => new Intl.NumberFormat('vi-VN').format(price);
 
 const MacPage: React.FC = () => {
-  const [selectedProductType, setSelectedProductType] = React.useState('MacBook');
+  const { products, loading, error } = useProducts('mac');
+  const [selectedProductType, setSelectedProductType] = React.useState('Tất cả');
   const [selectedCategory, setSelectedCategory] = React.useState<string | null>(null);
   const [selectedStorage, setSelectedStorage] = React.useState<string | null>(null);
-  const [selectedStorages, setSelectedStorages] = React.useState<Record<number, string>>({});
+  const [selectedStorages, setSelectedStorages] = React.useState<Record<string, string>>({});
   const [sortOrder, setSortOrder] = React.useState('featured');
   const [isFilterOpen, setIsFilterOpen] = React.useState(false);
 
@@ -46,7 +45,7 @@ const MacPage: React.FC = () => {
     .sort((first, second) => {
       if (sortOrder === 'price-ascending') return first.price - second.price;
       if (sortOrder === 'price-descending') return second.price - first.price;
-      return first.id - second.id;
+      return 0;
     });
 
   return (
@@ -139,14 +138,13 @@ const MacPage: React.FC = () => {
         </div>
 
         <section className="tekzone-page__products" id="mac-products" aria-label="Danh sách Mac">
-          {visibleProducts.length > 0 ? visibleProducts.map((product) => (
+          {loading ? <p>Đang tải sản phẩm...</p> : error ? <p role="alert">{error}</p> : visibleProducts.length > 0 ? visibleProducts.map((product) => (
             <article className="tekzone-product" key={product.id}>
               <Link className="tekzone-product__link"
-                to={`/mac/${product.id}?storage=${encodeURIComponent(selectedStorages[product.id] || product.storageOptions[0])}`}
+                to={`/mac/${encodeURIComponent(product.id)}?storage=${encodeURIComponent(selectedStorages[product.id] || product.storageOptions[0] || '')}`}
                 aria-label={`Xem chi tiết ${product.name}`} />
-              <span className="tekzone-product__badge">Mới</span>
               <div className="tekzone-product__image">
-                <img src={product.image} alt={product.name} />
+                {product.image ? <img src={product.image} alt={product.name} /> : <span>Chưa có hình ảnh</span>}
               </div>
               <div className="tekzone-product__storage" aria-label={`Dung lượng ${product.name}`}>
                 {product.storageOptions.map((storage) => (

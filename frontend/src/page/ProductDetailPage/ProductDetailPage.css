@@ -1,3 +1,4 @@
+/** Product Detail Page Styles */
 .product-detail {
   width: 100vw;
   flex: 1 0 auto;
@@ -38,7 +39,20 @@
 
 .product-detail__thumbnails {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
+}
+
+.product-detail__thumbnails button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.product-tabs__information .description-media {
+  max-width: 100%;
+  height: auto;
 }
 
 .product-detail__thumbnails img {

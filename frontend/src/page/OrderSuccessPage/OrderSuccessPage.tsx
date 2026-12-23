@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { FiCheckCircle } from 'react-icons/fi';
-import { Link, Navigate, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import './OrderSuccessPage.css';
 
@@ -12,16 +12,21 @@ interface OrderSuccessState {
     address: string;
   };
   total: number;
+  clearCart?: boolean;
 }
 
 export default function OrderSuccessPage() {
   const location = useLocation();
+  const navigate = useNavigate();
   const { clearSelectedItems } = useCart();
   const order = location.state as OrderSuccessState | null;
 
   useEffect(() => {
-    if (order?.orderNumber) clearSelectedItems();
-  }, [clearSelectedItems, order?.orderNumber]);
+    if (order?.clearCart) {
+      clearSelectedItems();
+      navigate(location.pathname, { replace: true, state: { ...order, clearCart: false } });
+    }
+  }, [clearSelectedItems, location.pathname, navigate, order]);
 
   if (!order?.orderNumber) {
     return <Navigate to="/" replace />;
@@ -32,6 +37,7 @@ export default function OrderSuccessPage() {
       <section className="order-success__card">
         <FiCheckCircle className="order-success__icon" aria-hidden="true" />
         <h1>Đặt hàng thành công!</h1>
+        <p>Đơn hàng đang chờ xử lý; chưa có thanh toán trực tuyến.</p>
         <p>Cảm ơn {order.customer.name} đã mua sắm tại TopZone.</p>
         <div className="order-success__details">
           <div><span>Mã đơn hàng</span><strong>{order.orderNumber}</strong></div>

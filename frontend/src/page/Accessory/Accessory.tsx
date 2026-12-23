@@ -3,10 +3,8 @@ import { FiChevronDown, FiFilter } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import AppleLogo from '../../assets/image/logo/apple_while_images.png';
 import AccessoryBanner from '../../assets/image/banners/hero_accessory.png';
-import { getCategoryProducts } from '../../data/productDetailData';
+import { useProducts } from '../../services/productService';
 import '../Page.css';
-
-const products = getCategoryProducts('phu-kien');
 
 const categories = [
   'Phụ kiện iPhone',
@@ -43,20 +41,21 @@ const productTypes = ['Tất cả'];
 const formatPrice = (price: number) => new Intl.NumberFormat('vi-VN').format(price);
 
 const AccessoryPage: React.FC = () => {
+  const { products, loading, error } = useProducts('phu-kien');
   const [selectedProductType, setSelectedProductType] = React.useState('Tất cả');
   const [selectedCategory, setSelectedCategory] = React.useState<string | null>(null);
   const [selectedStorage, setSelectedStorage] = React.useState<string | null>(null);
-  const [selectedStorages, setSelectedStorages] = React.useState<Record<number, string>>({});
+  const [selectedStorages, setSelectedStorages] = React.useState<Record<string, string>>({});
   const [sortOrder, setSortOrder] = React.useState('featured');
   const [isFilterOpen, setIsFilterOpen] = React.useState(false);
 
   const visibleProducts = products
-    .filter((product) => !selectedCategory || product.series === selectedCategory)
+    .filter((product) => !selectedCategory || product.name.startsWith(selectedCategory))
     .filter((product) => !selectedStorage || product.storageOptions.includes(selectedStorage))
     .sort((first, second) => {
       if (sortOrder === 'price-ascending') return first.price - second.price;
       if (sortOrder === 'price-descending') return second.price - first.price;
-      return first.id - second.id;
+      return 0;
     });
 
   return (
@@ -149,14 +148,13 @@ const AccessoryPage: React.FC = () => {
         </div>
 
         <section className="tekzone-page__products" id="accessory-products" aria-label="Danh sách Phụ kiện">
-          {visibleProducts.length > 0 ? visibleProducts.map((product) => (
+          {loading ? <p>Đang tải sản phẩm...</p> : error ? <p role="alert">{error}</p> : visibleProducts.length > 0 ? visibleProducts.map((product) => (
             <article className="tekzone-product" key={product.id}>
               <Link className="tekzone-product__link"
-                to={`/phu-kien/${product.id}?storage=${encodeURIComponent(selectedStorages[product.id] || product.storageOptions[0])}`}
+                to={`/phu-kien/${encodeURIComponent(product.id)}?storage=${encodeURIComponent(selectedStorages[product.id] || product.storageOptions[0] || '')}`}
                 aria-label={`Xem chi tiết ${product.name}`} />
-              <span className="tekzone-product__badge">Mới</span>
               <div className="tekzone-product__image">
-                <img src={product.image} alt={product.name} />
+                {product.image ? <img src={product.image} alt={product.name} /> : <span>Chưa có hình ảnh</span>}
               </div>
               <div className="tekzone-product__storage" aria-label={`Dung lượng ${product.name}`}>
                 {product.storageOptions.map((storage) => (

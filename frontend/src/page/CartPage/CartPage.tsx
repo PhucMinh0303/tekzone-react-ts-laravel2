@@ -37,7 +37,7 @@ export default function CartPage() {
   };
 
   const goToCheckout = () => {
-    navigate('/checkout', { state: { deliveryMethod, discount } });
+    navigate('/checkout', { state: { deliveryMethod, couponCode: couponApplied ? COUPON_CODE : null } });
   };
 
   return (
